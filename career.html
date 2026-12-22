@@ -1,0 +1,47 @@
+---
+layout: default
+title: Career
+permalink: /career/
+redirect_from: /print
+---
+{% assign cv = site.data.data %}
+<div class="wrap cv">
+  <header class="cv-head">
+    <img src="{{ '/assets/images/samuel-tan.jpg' | relative_url }}" alt="{{ cv.sidebar.name }}" width="160" height="160">
+    <div>
+      <h1>{{ cv.sidebar.name }}</h1>
+      <p class="tagline">{{ cv.sidebar.tagline }}</p>
+      {{ cv.career-profile.summary | markdownify }}
+    </div>
+  </header>
+  <section>
+    <h2>Experience</h2>
+    {%- for job in cv.experiences.info %}
+    <article class="job">
+      <div class="job-meta"><span>{{ job.time }}</span><span>{{ job.company }}</span></div>
+      <div>
+        <h3>{{ job.role }}</h3>
+        {{ job.details | markdownify }}
+      </div>
+    </article>
+    {%- endfor %}
+  </section>
+  <section class="cv-extra">
+    <div>
+      <h2>Skills</h2>
+      <ul>{% for s in cv.skills.toolset %}<li>{{ s.name }}</li>{% endfor %}</ul>
+    </div>
+    <div>
+      <h2>Education</h2>
+      <ul>{% for e in cv.education.info %}<li>{{ e.degree }}<span>{{ e.university }}, {{ e.time }}</span></li>{% endfor %}</ul>
+    </div>
+    <div>
+      <h2>Languages</h2>
+      <ul>{% for l in cv.sidebar.languages.info %}<li>{{ l.idiom }}<span>{{ l.level }}</span></li>{% endfor %}</ul>
+    </div>
+    <div>
+      <h2>Interests</h2>
+      <ul>{% for i in cv.sidebar.interests.info %}<li>{{ i.item }}</li>{% endfor %}</ul>
+    </div>
+  </section>
+</div>
