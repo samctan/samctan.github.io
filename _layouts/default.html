@@ -1,26 +1,34 @@
----
-#Add "layout: compress" here to compress the html code
-layout: compress
----
 <!DOCTYPE html>
-<!--[if IE 8]> <html lang="en" class="ie8"> <![endif]-->
-<!--[if IE 9]> <html lang="en" class="ie9"> <![endif]-->
-<!--[if !IE]><!--> <html lang="en"> <!--<![endif]-->
-{% include head.html %}
-
-<body>
-  {%- include header.html -%}
-  <div class="wrapper">
-
-    <div class="main-wrapper">
-        {{ content }}
-    </div>
-  </div>
-
-
-  {% include footer.html %}
-{% include scripts.html %}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  {% seo %}
+  {% feed_meta %}
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preload" href="{{ '/assets/fonts/schibsted-grotesk.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+</head>
+<body{% if page.layout == 'home' %} class="home"{% endif %}>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="{{ '/' | relative_url }}">{% include mark.html %}{{ site.title | escape }}</a>
+    <nav aria-label="Main">
+      {%- for item in site.nav %}
+      <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+      {%- endfor %}
+    </nav>
+  </header>
+  <main id="main">
+{{ content }}
+  </main>
+  <footer class="site-footer">
+    <span>{{ site.author | escape }}</span>
+    <a href="mailto:{{ site.email }}">Email</a>
+    <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}">LinkedIn</a>
+    <a href="https://github.com/{{ site.github_username }}">GitHub</a>
+    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+  </footer>
 </body>
-
 </html>
-

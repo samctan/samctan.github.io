@@ -1,0 +1,25 @@
+---
+layout: default
+---
+<section class="hero">
+  <div class="hero-text">
+    <h1>{{ page.heading }}</h1>
+    {{ content }}
+  </div>
+  {% include scene.html %}
+</section>
+<div class="wrap columns">
+  <section>
+    <h2>Writing</h2>
+    {% include post-list.html posts=site.posts %}
+  </section>
+  <section>
+    <h2>Career</h2>
+    <ul class="roles">
+      {%- for job in site.data.data.experiences.info limit:4 %}
+      <li><strong>{{ job.role }}</strong><span>{{ job.company }}</span><span class="when">{{ job.time }}</span></li>
+      {%- endfor %}
+    </ul>
+    <p><a href="{{ '/career/' | relative_url }}">See the full career history</a></p>
+  </section>
+</div>

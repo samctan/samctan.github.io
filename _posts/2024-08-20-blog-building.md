@@ -8,7 +8,7 @@ In this post, I hope to capture the steps I when creating and publishing this bl
 
 For the last few years I've wrestled with this question. This question is similar to why take another photo of a popular natural site (i.e. mountain or waterfall) or another photo of your family at the Taronga zoo view of the Sydney city.
 
-![Photo of Taronga Zoo view](../Assets/images//Taronga_zoo_view.jpg)
+![Photo of Taronga Zoo view](/assets/images/Taronga_zoo_view.jpg)
 
 I think the arguments can be laid out with the following:
 
@@ -34,10 +34,10 @@ You can choose to implement your blog in a variety of ways. The major categories
 
 | Option | Pros | Cons |
 | ----------------------- | ----------------------- | ----------------------- |
-| Host it on Github Pages | <ul><li>Free </li><li>Lots of documentation and help online </li></ul>|<ul><li>Limited to what Github Pages support </li><li>Test editing done in a developer environment i.e. text based</li></ul>|
-| Choose a turn key SaaS vendor | <ul><li>wysiwyg user interface </li><li>lots of templates to choose from </li><li>Very fast</li></ul>| <ul><li>Highest cost</li></ul>|
-| Host on a cloud provider |<ul><li>Max learning</li><li>Max configurability</li></ul> | <ul><li>Medium cost </li><li>Still requires significant technical learning to coordinate between cloud provider, setup environment for webpage etc</li></ul>|
-| Host on your own server |<ul><li> Max learning</li></ul> |<ul><li> Lowest cost without giving up flexibility of setup</li><li>Need your server to be running 24/7</li><li>Fixed IP costs</li></ul>|
+| Host it on Github Pages | Free<br>Lots of documentation and help online|Limited to what Github Pages support<br>Test editing done in a developer environment i.e. text based|
+| Choose a turn key SaaS vendor | wysiwyg user interface<br>lots of templates to choose from<br>Very fast| Highest cost|
+| Host on a cloud provider |Max learning<br>Max configurability | Medium cost<br>Still requires significant technical learning to coordinate between cloud provider, setup environment for webpage etc|
+| Host on your own server |Max learning |Lowest cost without giving up flexibility of setup<br>Need your server to be running 24/7<br>Fixed IP costs|
 
 ### Choose a template
 
